@@ -1,0 +1,35 @@
+{
+  "projectId": "42",
+  "projectName": "Demo Project",
+  "items": [
+    {
+      "id": "100",
+      "key": "REQ-100",
+      "itemType": "Requirement",
+      "name": "The system shall report health",
+      "description": "Health status is available to operators.",
+      "fields": {
+        "status": "Approved"
+      },
+      "sourceUrl": "https://jama.example/rest/v1/abstractitems/100"
+    },
+    {
+      "id": "200",
+      "key": "TC-200",
+      "itemType": "Test Case",
+      "name": "Verify health reporting",
+      "fields": {
+        "status": "Ready"
+      },
+      "sourceUrl": "https://jama.example/rest/v1/abstractitems/200"
+    }
+  ],
+  "relationships": [
+    {
+      "id": "900",
+      "fromItemId": "200",
+      "toItemId": "100",
+      "type": "verifies"
+    }
+  ]
+}

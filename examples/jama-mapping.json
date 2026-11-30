@@ -1,0 +1,18 @@
+{
+  "itemTypes": {
+    "Requirement": "requirement",
+    "Test Case": "test",
+    "Component": "part",
+    "System": "part",
+    "Folder": "package"
+  },
+  "relationships": {
+    "Verifies": "verify",
+    "Satisfies": "satisfy",
+    "Derives": "derive",
+    "Decomposes": "decomposition",
+    "Allocates": "allocate",
+    "Applies To": "applies",
+    "Changes": "dependency"
+  }
+}
