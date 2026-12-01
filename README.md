@@ -74,6 +74,45 @@ export JAMA_SECURITY=oauth
 `JAMA_SECURITY=web` to use Jama's web login flow instead. The default is
 `oauth`.
 
+## Use from a project repository
+
+Install the compiled CLI from a tagged Git revision or commit:
+
+```bash
+npm install \
+  git+https://github.com/Open-MBEE/jama-to-sysml.git#main
+```
+
+The package exposes the `jama-to-sysml` executable:
+
+```bash
+jama-to-sysml \
+  --mapping config/jama-mapping.json \
+  --output output/jama-model.sysml
+```
+
+For a project repository, keep the project mapping and environment file in
+that repository, not in this tool:
+
+```text
+project-repository/
+├── config/jama-mapping.json
+├── .env
+└── output/
+    └── jama-model.sysml
+```
+
+For local development against a checkout of this repository, install it by
+path instead:
+
+```bash
+npm install ../jama-to-sysml
+```
+
+The package's `prepare` script compiles the TypeScript CLI into `dist/` before
+the consuming project runs it. Pin a release tag or commit for reproducible
+project builds rather than depending on a moving branch.
+
 ## Scope and next steps
 
 The OpenAPI document is used as a contract check: it must identify the
