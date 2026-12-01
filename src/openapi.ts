@@ -1,4 +1,5 @@
-import type { JsonRecord } from "./types.ts";
+import type { JsonRecord } from "./types.js";
+import { readFile } from "node:fs/promises";
 
 export interface JamaOpenApi {
   version: string;
@@ -7,7 +8,7 @@ export interface JamaOpenApi {
 }
 
 export async function loadOpenApi(path: string): Promise<JamaOpenApi> {
-  const document = JSON.parse(await Deno.readTextFile(path)) as JsonRecord;
+  const document = JSON.parse(await readFile(path, "utf8")) as JsonRecord;
   const version = typeof document.openapi === "string"
     ? document.openapi
     : typeof document.swagger === "string"

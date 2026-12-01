@@ -1,4 +1,4 @@
-import type { JamaFieldDefinition, JamaItem, JamaModel } from "./types.ts";
+import type { JamaFieldDefinition, JamaItem, JamaModel } from "./types.js";
 
 export type SysmlKind =
   | "requirement"

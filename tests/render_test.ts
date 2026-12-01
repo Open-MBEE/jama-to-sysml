@@ -1,32 +1,30 @@
-import { assertStringIncludes } from "jsr:@std/assert@1";
+import { readFile } from "node:fs/promises";
+import assert from "node:assert/strict";
+import test from "node:test";
 import { createModel, type MappingConfig } from "../src/model.ts";
 import { renderSysml } from "../src/render.ts";
 import type { JamaModel } from "../src/types.ts";
 
-Deno.test("renders Jama requirements, test cases, and verification links", async () => {
+test("renders Jama requirements, test cases, and verification links", async () => {
   const fixture = JSON.parse(
-    await Deno.readTextFile(
-      new URL("./fixtures/jama-model.json", import.meta.url),
-    ),
+    await readFile(new URL("./fixtures/jama-model.json", import.meta.url), "utf8"),
   ) as JamaModel;
   const model = createModel(fixture);
   const output = renderSysml(model);
 
-  assertStringIncludes(output, "requirement def Requirement");
-  assertStringIncludes(output, "requirement REQ_100 : Requirement");
-  assertStringIncludes(output, "part TC_200 : Test_Case");
-  assertStringIncludes(
+  assert.match(output, /requirement def Requirement/);
+  assert.match(output, /requirement REQ_100 : Requirement/);
+  assert.match(output, /part TC_200 : Test_Case/);
+  assert.match(
     output,
-    "verification Verification_900 : VerificationCase",
+    /verification Verification_900 : VerificationCase/,
   );
-  assertStringIncludes(output, "verify REQ_100;");
+  assert.match(output, /verify REQ_100;/);
 });
 
-Deno.test("mapping overrides resolved Jama semantics", async () => {
+test("mapping overrides resolved Jama semantics", async () => {
   const fixture = JSON.parse(
-    await Deno.readTextFile(
-      new URL("./fixtures/jama-model.json", import.meta.url),
-    ),
+    await readFile(new URL("./fixtures/jama-model.json", import.meta.url), "utf8"),
   ) as JamaModel;
   const mapping: MappingConfig = {
     itemTypes: { Requirement: "item" },
@@ -34,21 +32,19 @@ Deno.test("mapping overrides resolved Jama semantics", async () => {
   };
   const model = createModel(fixture, mapping);
 
-  if (model.elements.some((element) => element.kind === "requirement")) {
-    throw new Error("The item type mapping did not override Requirement.");
-  }
-  if (
-    model.relationships.some((relationship) => relationship.kind === "verify")
-  ) {
-    throw new Error("The relationship mapping did not override verifies.");
-  }
+  assert.equal(
+    model.elements.some((element) => element.kind === "requirement"),
+    false,
+  );
+  assert.equal(
+    model.relationships.some((relationship) => relationship.kind === "verify"),
+    false,
+  );
 });
 
-Deno.test("renders mapped decomposition and applicability dependencies", async () => {
+test("renders mapped decomposition and applicability dependencies", async () => {
   const fixture = JSON.parse(
-    await Deno.readTextFile(
-      new URL("./fixtures/jama-model.json", import.meta.url),
-    ),
+    await readFile(new URL("./fixtures/jama-model.json", import.meta.url), "utf8"),
   ) as JamaModel;
   fixture.items.push({
     id: "300",
@@ -77,21 +73,16 @@ Deno.test("renders mapped decomposition and applicability dependencies", async (
     }),
   );
 
-  assertStringIncludes(
+  assert.match(
     output,
-    "dependency Decomposition_901 from TC_200 to REQ_100;",
+    /dependency Decomposition_901 from TC_200 to REQ_100;/,
   );
-  assertStringIncludes(
-    output,
-    "subject : System_Element[1..*];",
-  );
+  assert.match(output, /subject : System_Element\[1\.\.\*\];/);
 });
 
-Deno.test("renders Jama set locations as nested SysML packages", async () => {
+test("renders Jama set locations as nested SysML packages", async () => {
   const fixture = JSON.parse(
-    await Deno.readTextFile(
-      new URL("./fixtures/jama-model.json", import.meta.url),
-    ),
+    await readFile(new URL("./fixtures/jama-model.json", import.meta.url), "utf8"),
   ) as JamaModel;
   fixture.items.push(
     {
@@ -114,7 +105,7 @@ Deno.test("renders Jama set locations as nested SysML packages", async () => {
     itemTypes: { Set: "package" },
   }));
 
-  assertStringIncludes(output, "package SET_400");
-  assertStringIncludes(output, 'name = "Requirements";');
-  assertStringIncludes(output, "requirement REQ_401 : Requirement");
+  assert.match(output, /package SET_400/);
+  assert.match(output, /name = "Requirements";/);
+  assert.match(output, /requirement REQ_401 : Requirement/);
 });

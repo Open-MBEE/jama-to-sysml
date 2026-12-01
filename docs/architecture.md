@@ -87,12 +87,7 @@ The output is generated into a temporary or requested path and can be passed
 through OpenSysML's formatter with:
 
 ```bash
-deno run \
-  --allow-env \
-  --allow-net \
-  --allow-read \
-  --allow-write \
-  --allow-run \
+npx tsx \
   src/cli.ts \
   --mapping examples/jama-mapping.json \
   --output /tmp/jama-model.sysml \

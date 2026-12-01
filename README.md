@@ -26,17 +26,18 @@ comment naming the Jama relationship.
 
 ## Run
 
-The project uses Deno:
+The project uses Node.js and TypeScript:
 
 ```bash
-deno task check
-deno test --allow-read
+npm install
+npm run check
+npm test
 ```
 
 Generate from the included fixture:
 
 ```bash
-deno run --allow-read src/cli.ts \
+npx tsx src/cli.ts \
   --fixture tests/fixtures/jama-model.json \
   --output /tmp/jama-model.sysml
 ```
@@ -54,7 +55,7 @@ export JAMA_URL=https://jama.example.com
 export JAMA_PROJECT_ID=123
 export JAMA_TOKEN=...
 
-deno run --allow-env --allow-net --allow-write --allow-read src/cli.ts \
+npx tsx src/cli.ts \
   --mapping examples/jama-mapping.json \
   --openapi jama-openapi.json \
   --output jama-model.sysml
@@ -105,19 +106,19 @@ preserved in `PackageInfo` metadata. Empty sets are omitted by default; pass
 ## Mapping overrides
 
 Use `--mapping` to override the default rules without changing TypeScript. The
-mapping is JSON so the tool has no runtime dependency beyond Deno:
+mapping is JSON so the tool has no runtime dependency beyond Node.js:
 
 ```bash
-deno run --allow-env --allow-net --allow-write --allow-read src/cli.ts \
+npx tsx src/cli.ts \
   --mapping examples/jama-mapping.json \
   --output jama-model.sysml
 ```
 
 Add `--format` to run the generated notation through the installed OpenSysML
-formatter. This requires Deno process permission:
+formatter. The formatter is invoked as a child process:
 
 ```bash
-deno run --allow-env --allow-net --allow-read --allow-write --allow-run \
+npx tsx \
   src/cli.ts \
   --mapping examples/jama-mapping.json \
   --output jama-model.sysml \
@@ -146,7 +147,7 @@ The commands below use `/tmp` so generated project data is not committed.
 Regenerate both source artifacts after an extraction:
 
 ```bash
-deno run --allow-env --allow-net --allow-read --allow-write src/cli.ts \
+npx tsx src/cli.ts \
   --mapping examples/jama-mapping.json \
   --output /tmp/jama-model.sysml
 

@@ -3,7 +3,7 @@ import {
   type ModelElement,
   type SysmlKind,
   type SysmlModel,
-} from "./model.ts";
+} from "./model.js";
 
 type DeclKind = Exclude<SysmlKind, "package">;
 

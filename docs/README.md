@@ -34,11 +34,7 @@ SPARQL/Jupyter/external visualization
 From the repository root:
 
 ```bash
-deno run \
-  --allow-env \
-  --allow-net \
-  --allow-read \
-  --allow-write \
+npx tsx \
   src/cli.ts \
   --mapping examples/jama-mapping.json \
   --output /tmp/jama-model.sysml

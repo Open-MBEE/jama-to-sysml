@@ -6,7 +6,7 @@ import type {
   JamaRelationship,
   JamaRelationshipRule,
   JsonRecord,
-} from "./types.ts";
+} from "./types.js";
 
 interface JamaPage {
   data?: unknown;
