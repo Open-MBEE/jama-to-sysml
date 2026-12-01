@@ -2,7 +2,13 @@
 import { config as loadEnv } from "dotenv";
 import { JamaClient } from "./jama-client.js";
 import { execFile } from "node:child_process";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import {
+  mkdtemp,
+  readFile,
+  rm,
+  writeFile,
+} from "node:fs/promises";
+import { realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
@@ -72,7 +78,10 @@ async function loadModel(): Promise<JamaModel> {
   }).loadModel();
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+const invokedPath = process.argv[1] ? realpathSync(process.argv[1]) : "";
+const modulePath = realpathSync(fileURLToPath(import.meta.url));
+
+if (invokedPath && modulePath === invokedPath) {
   if (args.includes("--help") || args.includes("-h")) usage();
   const output = option("--output", "-");
   const mappingPath = option("--mapping");
