@@ -4,6 +4,7 @@ import { JamaClient } from "./jama-client.js";
 import { execFile } from "node:child_process";
 import {
   mkdtemp,
+  mkdir,
   readFile,
   rm,
   writeFile,
@@ -12,6 +13,7 @@ import { realpathSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
+import { dirname } from "node:path";
 import { createModel, identifier, type MappingConfig } from "./model.js";
 import { loadOpenApi } from "./openapi.js";
 import { renderSysml } from "./render.js";
@@ -101,6 +103,7 @@ if (invokedPath && modulePath === invokedPath) {
   if (output === "-" || !output) {
     process.stdout.write(text);
   } else {
+    await mkdir(dirname(output), { recursive: true });
     await writeFile(output, text, "utf8");
     console.error(`Wrote ${model.elements.length} elements to ${output}.`);
   }
